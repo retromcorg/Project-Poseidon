@@ -74,8 +74,8 @@ public class ItemRedstone extends Item {
             }
 
             // world.update() only updates the 6 orthogonal neighbours, so it misses the diagonal redstone dust...
-            Block.REDSTONE_WIRE.c(world, i, j, k); // Must take place after BlockPlaceEvent, we need to update all other blocks.
-            world.notify(i, j, k); // c() doesn't notify the placed block itself
+            Block.REDSTONE_WIRE.c(world, i, j, k);
+            world.update(i, j, k, Block.REDSTONE_WIRE.id); // Must take place after BlockPlaceEvent, we need to update all other blocks.
             // CraftBukkit end
 
             --itemstack.count; // CraftBukkit - ORDER MATTERS
